@@ -165,7 +165,7 @@ i.m, .eq { font-family: var(--math); font-size: 1.1em; line-height: 1; }
 .jump a:focus-visible { outline-offset: -4px; }
 
 /* ---------- sections ---------- */
-section { padding-block: 44px 8px; }
+section { padding-block: 48px 10px; }
 .sec-head { margin-bottom: 18px; }
 .sec-head::before {
   content: ""; display: block; width: 96px; height: 12px; margin-bottom: 12px;
@@ -192,9 +192,26 @@ h2 { margin: 0; font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem); line-height:
 .flips a > span { display: block; font-size: 0.95rem; line-height: 1.45; }
 .flips span b { color: var(--primary); }
 
-/* ---------- plates and the tape ---------- */
+/* ---------- plates, selective pixel vine corners, and the tape ---------- */
 .plate { min-width: 0; background: var(--plate); color: var(--plate-text); border: 2px solid var(--rule); border-radius: 14px; }
-.tape-fig .plate { padding-block: 16px 14px; border-color: var(--rule-strong); }
+.vine-anchor { position: relative; }
+.vine, .plate img.vine { position: absolute; width: 32px; height: 32px; max-width: none; pointer-events: none; z-index: 2; image-rendering: pixelated; image-rendering: crisp-edges; }
+.vine-tl { top: 5px; left: 5px; }
+.vine-tr { top: 5px; right: 5px; }
+.vine-bl { bottom: 5px; left: 5px; }
+.vine-br { bottom: 5px; right: 5px; }
+.tape-fig .plate { padding: 24px 14px 20px; border-color: var(--rule-strong); }
+.matrix-anchor { padding: 10px; background: var(--surface-deep); border: 2px solid var(--rule); border-radius: 18px; }
+.matrix-anchor .t-matrix { background: transparent; padding: 0; border-radius: 0; }
+
+/* ---------- 16-bit segmented pixel gauge bars (20 cells) ---------- */
+.pbar { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; height: 14px; margin-top: 8px; }
+.pbar i { display: block; border-radius: 2px; background: var(--surface-deep); border: 1px solid var(--rule); }
+.pbar i.p-az { background: var(--primary); border-color: var(--primary-hover); }
+.pbar i.p-tl { background: var(--teal); border-color: var(--teal); }
+.pbar i.p-am { background: var(--gold); border-color: var(--amber); }
+.pbar i.p-lt { background: var(--rule); border-color: var(--rule); }
+.pbar-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 0.82rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tape-wide, .tape-narrow, .lock-art { display: block; width: 100%; height: auto; }
 .tape-narrow, .lock-art { display: none; }
 .tape-fig svg text { font-family: var(--font); word-spacing: 0.05em; }
@@ -309,12 +326,15 @@ tbody tr + tr > * { border-top: 1px solid var(--rule); }
 .t-quality thead tr:last-child th { font-weight: 500; color: var(--muted); }
 
 /* ---------- discoveries ---------- */
-.disc { padding: 20px 22px 18px; background: var(--surface-alt); border: 2px solid var(--rule); border-radius: 20px; }
-.disc + .disc { margin-top: 18px; }
+.disc { padding: 24px 26px 22px; background: var(--surface-alt); border: 2px solid var(--rule); border-radius: 20px; }
+.disc + .disc { margin-top: 22px; }
 .domain-2 .disc { background: var(--surface-teal); border-color: var(--rule-teal); }
-.eyebrow { display: inline-block; margin: 0 0 7px; padding: 2px 12px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 0.86rem; font-weight: 700; }
+.disc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.eyebrow { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 0.86rem; font-weight: 700; }
 .domain-2 .eyebrow { background: var(--teal); color: var(--bg); }
-.disc h3 { margin: 0; font-size: clamp(1.28rem, 1.02rem + 1.05vw, 1.74rem); line-height: 1.22; letter-spacing: -0.014em; }
+.prior-chip { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--rule); font-size: 0.85rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.domain-2 .prior-chip { border-color: var(--rule-teal); }
+.disc h3 { flex-basis: 100%; margin: 2px 0 0; font-size: clamp(1.28rem, 1.02rem + 1.05vw, 1.74rem); line-height: 1.22; letter-spacing: -0.014em; }
 .versus { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.18fr); gap: 10px; align-items: center; margin: 13px 0 11px; }
 .myth, .real { align-self: stretch; padding: 10px 15px 11px; border-radius: 11px; border: 2px solid; }
 .versus p { margin: 0; line-height: 1.42; }
@@ -399,7 +419,7 @@ tbody tr + tr > * { border-top: 1px solid var(--rule); }
 .d5-plots .row { flex: 1 1 auto; }
 .d5-nums { display: flex; flex-direction: column; gap: 11px; }
 .s-d5a, .rewind { flex: 1 1 auto; }
-.s-d5a dt { font-size: 2.02rem; }
+.s-d5a dt { font-size: clamp(1.52rem, 1.05rem + 1.05vw, 1.85rem); }
 
 .rewind { padding: 11px; background: var(--surface); border: 2px solid var(--rule-teal); border-radius: 14px; }
 .rw-title { margin: 0 3px 9px; }
@@ -444,7 +464,8 @@ pre code { font-size: 1em; }
 .credit-card .px { width: 32px; height: 32px; }
 .credit-card h3 { margin: 0; font-size: 1.28rem; }
 .credit-card p { grid-column: 1 / -1; }
-.notes .blu-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 11px 19px; }
+.notes .blu-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 12px 19px; }
+.scholar-px { width: 48px; height: 48px; image-rendering: pixelated; image-rendering: crisp-edges; flex: none; }
 
 /* ---------- BibTeX ---------- */
 .bib { position: relative; }
@@ -547,6 +568,8 @@ footer ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0
   .t-quality thead tr:first-child th:first-child, .t-quality tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); }
 
   /* repository matrix: one block per model, three corpora across, no sideways scroll */
+  .vine, .plate img.vine { width: 22px; height: 22px; }
+  .matrix-anchor { padding: 22px 10px 22px; }
   .t-matrix { display: block; min-width: 0; padding: 10px; }
   .t-matrix thead, .t-matrix tbody { display: block; }
   .t-matrix tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
